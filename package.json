@@ -4,10 +4,11 @@
   "description": "Webpack Starter Template for JavaScript Projects — ready-to-use config for quick project setup.",
   "main": "index.js",
   "scripts": {
-    "start": "webpack serve --config webpack.dev.js",
-    "build": "webpack --config webpack.prod.js",
+    "server-start": "webpack serve --config webpack.dev.js",
+    "webpack-dev": "webpack --config webpack.dev.js",
+    "webpack-prod": "webpack --config webpack.prod.js",
     "babel-build": "babel src --out-dir lib"
-  },
+      },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mohammad-kenaan/Webpack-template.git"
