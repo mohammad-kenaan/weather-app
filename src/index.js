@@ -1,3 +1,1 @@
-import "./style.css";
-
-let obj = { a: 7 };
+// import "./style.css";
