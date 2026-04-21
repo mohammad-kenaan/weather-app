@@ -1,0 +1,180 @@
+:root {
+  font-size: 16px;
+  color: white;
+}
+
+body {
+  padding: 10px;
+  margin: 5px auto;
+  max-width: 1024px;
+}
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  
+  background-image: url(./images/background-images/cloudy-w1024-h1535.webp); 
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: cover;
+}
+
+.container form {
+  
+  padding-top: 25px;
+  display: flex;
+  justify-content: center;
+  input {
+    text-align: center;
+    background-image: url(./images/background-images/cloudy-w1024-h1535.webp);
+    padding: 10px;
+    background-position: left;
+  }
+}
+
+.container .general-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(121, 121, 121, 0.5);
+    height: 450px;
+    
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 500;
+    }
+    p {
+      font-size: 1.5rem;
+      font-weight: 500;
+    }
+}
+
+.container .general-info #temp-degree {
+  font-size: 6rem;
+}
+
+.container .general-info .max-min-temp {
+  margin-top: 30px;
+  display: flex;
+  width: 270px;
+  justify-content: space-between;
+}
+
+.container .description {
+     background-color: rgba(121, 121, 121, 0.5);
+     text-align: center;
+     font-weight: 500;
+     font-size: 1.5rem;
+     padding: 1.5em;
+}
+
+.container .next-5-hours {
+  padding: 1.5rem;
+  background-color: rgba(121, 121, 121, 0.5);
+  text-align: center;
+  display: flex;
+  justify-content: space-around;
+
+  p {
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+  picture {
+    padding: 0.8rem;
+  }
+  .hourly-temp {
+  }
+
+}
+
+.container .next-5-hours div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.container .next-7-days {
+    background-color: rgba(3, 3, 3, 0.8);
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.container .next-7-days .next-day {
+  font-size: 1.5rem;
+  padding: 1em;
+  background-color: rgba(94, 93, 93, 0.5);
+  display: flex;
+  justify-content: space-around;
+}
+
+.sidebar {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  
+}
+
+ .sidebar .fav-city {
+  background-image: url("./images/background-images/cloudy-w1024-h1535.webp");
+  width: 200px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  padding: 1em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+ }
+
+ .moon-info,
+ .sun-info {
+  h3 {
+      font-size: 2.5rem;
+  font-weight: 600;
+  }
+  p {
+      font-size: 1rem;
+  font-weight: 500;
+  }
+ }
+
+ .moon-time,
+ .sun-time {
+  display: flex;
+  justify-content: space-between;
+
+ }
+
+ .moon-info input,
+ .sun-info input {
+  width: 100%;
+  appearance: none;
+  height: 25px;
+  border-radius: 10px;
+ }
+
+  .moon-info input::-webkit-slider-thumb ,
+ .sun-info input::-webkit-slider-thumb  {
+  appearance: none;
+  background-size: contain;
+  border: none;
+
+ }
+
+ .moon-info input::-webkit-slider-thumb {
+    background: url(./images/background-icons/moon.svg) no-repeat center;
+    width: 50px;
+    height: 50px;
+ }
+ .sun-info input::-webkit-slider-thumb  {
+    background: url(./images/background-icons/sun.svg) no-repeat center;
+    transform: translateY(8%);
+    width: 60px;
+    height: 60px;
+ }
+

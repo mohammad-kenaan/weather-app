@@ -1,7 +1,8 @@
-// import "./style.css";
+import "./reset.css";
+import "./style.css";
 const weatherApiUrl =
   "https://weather.visualcrossing.com/VisualCrossingWebServices/rest/" +
-  "services/timeline/toronto/?key=58NT56MRPTDBUWJVM23B7HDST";
+  "services/timeline/toronto/?key=58NT56MRPTDBUWJVM23B7HDSTXX";
 
 async function doRequest() {
   // const controller = new AbortController();

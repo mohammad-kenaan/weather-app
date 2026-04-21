@@ -28,6 +28,13 @@ Borba image: by **fill** on [pixabay][8]
 Borba image: by **RonaldPlett** on [pixabay][9]
 Borba image: by **Bergadder** on [pixabay][10]
 
+Borba image: by **TheUjulala** on [pixabay][11]
+Borba image: by **TheUjulala** on [pixabay][12]
+Borba image: by **TheUjulala** on [pixabay][13]
+Borba image: by **TheUjulala** on [pixabay][14]
+Borba image: by **Clker-Free-Vector-Images** on [pixabay][15]
+Borba image: by **Clker-Free-Vector-Images** on [pixabay][16]
+
 [1]: https://unsplash.com/photos/white-clouds-and-blue-sky-Y2VbSbX49R0
 [2]: https://unsplash.com/photos/water-droplets-on-glass-window-8nxIyhp1c74
 [3]: https://unsplash.com/photos/empty-road-surrounded-with-trees-with-fog-5FHv5nS7yGg
@@ -38,3 +45,9 @@ Borba image: by **Bergadder** on [pixabay][10]
 [8]: https://pixabay.com/photos/night-stars-moon-human-universe-913046/
 [9]: https://pixabay.com/photos/tree-rain-milky-way-night-nature-8175062/
 [10]: https://pixabay.com/photos/clouds-sky-sunset-dusk-atmosphere-284688/
+[11]: https://pixabay.com/vectors/cloudy-sun-cloud-day-weather-icon-1265205/
+[12]: https://pixabay.com/vectors/rain-clouds-weather-weather-icon-1265201/
+[13]: https://pixabay.com/vectors/sun-weather-day-weather-icon-icon-1265199/
+[14]: https://pixabay.com/vectors/snow-cloud-snowflakes-cloudy-1265208/
+[15]: https://pixabay.com/vectors/tornado-funnel-storm-weather-308896/
+[15]: https://pixabay.com/vectors/moon-phase-lunar-sequence-cycle-25454/

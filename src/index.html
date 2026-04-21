@@ -7,11 +7,281 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.10/css/weather-icons.min.css"
     />
-    <title>Document</title>
+    <link
+      rel="shortcut icon"
+      href="./images/background-icons/favicon.ico"
+      type="image/x-icon"
+    />
+    <title>Odin Weather</title>
   </head>
   <body>
-    <h1>Test</h1>
+    <div class="main">
+      <div class="container">
+        <form action="">
+          <input type="text" name="" id="" placeholder="Enter your city" />
+        </form>
 
-    <div id="icon" style="color: red"></div>
+        <div class="general-info">
+          <h1><span id="city">Bradford</span></h1>
+          <p><span id="temp-degree">1°</span></p>
+          <p>Feels Like: <span id="feeling">5°</span></p>
+          <div class="max-min-temp">
+            <p>H: <span id="max-temp">3°</span></p>
+            <p>L: <span id="min-temp">0°</span></p>
+          </div>
+        </div>
+
+        <div class="description">
+          <p>This is a description test onle for css</p>
+        </div>
+
+        <div class="next-5-hours">
+          <div class="plus-1">
+            <p id="current-hour-plus-1">15</p>
+            <picture>
+              <img
+                src="./images/background-icons/fog.svg"
+                width="60"
+                class="weather-icon"
+                alt=""
+              />
+            </picture>
+            <p class="hourly-temp"><span>2°</span></p>
+          </div>
+          <div class="plus-2">
+            <p id="current-hour-plus-2">16</p>
+            <picture>
+              <img
+                src="./images/background-icons/windy.svg"
+                width="60"
+                alt=""
+                class="weather-icon"
+              />
+            </picture>
+            <p class="hourly-temp"><span>2°</span></p>
+          </div>
+          <div class="plus-3">
+            <p id="current-hour-plus-3">17</p>
+            <picture>
+              <img
+                src="./images/background-icons/sun.svg"
+                width="60"
+                alt=""
+                class="weather-icon"
+              />
+            </picture>
+            <p class="hourly-temp"><span>2°</span></p>
+          </div>
+          <div class="plus-4">
+            <p id="current-hour-plus-4">18</p>
+            <picture>
+              <img
+                src="./images/background-icons/snow.svg"
+                width="60"
+                alt=""
+                class="weather-icon"
+              />
+            </picture>
+            <p class="hourly-temp"><span>2°</span></p>
+          </div>
+          <div class="plus-5">
+            <p id="current-hour-plus-5">19</p>
+            <picture>
+              <img
+                src="./images/background-icons/rain.svg"
+                width="60"
+                alt=""
+                class="weather-icon"
+              />
+            </picture>
+            <p class="hourly-temp"><span>2°</span></p>
+          </div>
+        </div>
+
+        <div class="description">
+          <p>7 - DAYS FORECAST</p>
+        </div>
+
+        <div class="next-7-days">
+          <div class="next-day next-day-plus-1">
+            <p>Tue</p>
+            <picture
+              ><img
+                src="./images/background-icons/fog.svg"
+                width="60"
+                class="weather-icon"
+                alt=""
+            /></picture>
+            <p class="min-temp">2</p>
+            <p class="max-temp">7</p>
+          </div>
+          <div class="next-day next-day-plus-2">
+            <p>Wed</p>
+            <picture
+              ><img
+                src="./images/background-icons/fog.svg"
+                width="60"
+                class="weather-icon"
+                alt=""
+            /></picture>
+            <p class="min-temp">3</p>
+            <p class="max-temp">8</p>
+          </div>
+          <div class="next-day next-day-plus-3">
+            <p>Thu</p>
+            <picture
+              ><img
+                src="./images/background-icons/fog.svg"
+                width="60"
+                class="weather-icon"
+                alt=""
+            /></picture>
+            <p class="min-temp">5</p>
+            <p class="max-temp">6</p>
+          </div>
+          <div class="next-day next-day-plus-4">
+            <p>Fri</p>
+            <picture
+              ><img
+                src="./images/background-icons/fog.svg"
+                width="60"
+                class="weather-icon"
+                alt=""
+            /></picture>
+            <p class="min-temp">2</p>
+            <p class="max-temp">8</p>
+          </div>
+          <div class="next-day next-day-plus-5">
+            <p>Sat</p>
+            <picture
+              ><img
+                src="./images/background-icons/fog.svg"
+                width="60"
+                class="weather-icon"
+                alt=""
+            /></picture>
+            <p class="min-temp">2</p>
+            <p class="max-temp">7</p>
+          </div>
+          <div class="next-day next-day-plus-6">
+            <p>Sun</p>
+            <picture
+              ><img
+                src="./images/background-icons/fog.svg"
+                width="60"
+                class="weather-icon"
+                alt=""
+            /></picture>
+            <p class="min-temp">1</p>
+            <p class="max-temp">5</p>
+          </div>
+          <div class="next-day next-day-plus-7">
+            <p>Mon</p>
+            <picture
+              ><img
+                src="./images/background-icons/fog.svg"
+                width="60"
+                class="weather-icon"
+                alt=""
+            /></picture>
+            <p class="min-temp">2</p>
+            <p class="max-temp">8</p>
+          </div>
+        </div>
+
+        <div class="description sun-info">
+          <h3>Sun</h3>
+          <div class="sun-container">
+            <form action="">
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                class="sun-range"
+                disabled
+              />
+            </form>
+            <div class="sun-time">
+              <p>Sunrise<span class="start"></span></p>
+              <p><span class="curret-status"></span></p>
+              <p>Sunset<span class="end"></span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="description moon-info">
+          <h3>Moon</h3>
+          <div class="moon-container">
+            <form action="">
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value="5"
+                class="sun-range"
+                disabled
+              />
+            </form>
+            <div class="moon-time">
+              <p>Moonrise<span class="start"></span></p>
+              <p><span class="curret-status"></span></p>
+              <p>Moonset<span class="end"></span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="fav-city city-1">
+        <h3>Toronto</h3>
+        <p>16°</p>
+        <picture>
+          <img
+            src="./images/background-icons/rain.svg"
+            width="60"
+            class="weather-icon"
+            alt=""
+          />
+        </picture>
+      </div>
+      <div class="fav-city city-2">
+        <h3>Edminton</h3>
+        <p>16°</p>
+        <picture>
+          <img
+            src="./images/background-icons/sun.svg"
+            width="60"
+            class="weather-icon"
+            alt=""
+          />
+        </picture>
+      </div>
+      <div class="fav-city city-3">
+        <h3>Alberta</h3>
+        <p>16°</p>
+        <picture>
+          <img
+            src="./images/background-icons/sun.svg"
+            width="60"
+            class="weather-icon"
+            alt=""
+          />
+        </picture>
+      </div>
+      <div class="fav-city city-4">
+        <h3>Damascus</h3>
+        <p>32°</p>
+        <picture>
+          <img
+            src="./images/background-icons/sun.svg"
+            width="60"
+            class="weather-icon"
+            alt=""
+          />
+        </picture>
+      </div>
+    </div>
   </body>
 </html>
