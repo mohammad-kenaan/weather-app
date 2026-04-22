@@ -18,7 +18,13 @@
     <div class="main">
       <div class="container">
         <form action="">
-          <input type="text" name="" id="" placeholder="Enter your city" />
+          <input
+            type="text"
+            name=""
+            id="user-inp"
+            placeholder="Enter your city"
+          />
+          <button id="bring-data">Search</button>
         </form>
 
         <div class="general-info">
@@ -32,69 +38,83 @@
         </div>
 
         <div class="description">
-          <p>This is a description test onle for css</p>
+          <p id="weather-description">
+            This is a description test onle for css
+          </p>
         </div>
 
-        <div class="next-5-hours">
-          <div class="plus-1">
-            <p id="current-hour-plus-1">15</p>
-            <picture>
-              <img
-                src="./images/background-icons/fog.svg"
-                width="60"
-                class="weather-icon"
-                alt=""
-              />
-            </picture>
-            <p class="hourly-temp"><span>2°</span></p>
-          </div>
-          <div class="plus-2">
-            <p id="current-hour-plus-2">16</p>
-            <picture>
-              <img
-                src="./images/background-icons/windy.svg"
-                width="60"
-                alt=""
-                class="weather-icon"
-              />
-            </picture>
-            <p class="hourly-temp"><span>2°</span></p>
-          </div>
-          <div class="plus-3">
-            <p id="current-hour-plus-3">17</p>
-            <picture>
-              <img
-                src="./images/background-icons/sun.svg"
-                width="60"
-                alt=""
-                class="weather-icon"
-              />
-            </picture>
-            <p class="hourly-temp"><span>2°</span></p>
-          </div>
-          <div class="plus-4">
-            <p id="current-hour-plus-4">18</p>
-            <picture>
-              <img
-                src="./images/background-icons/snow.svg"
-                width="60"
-                alt=""
-                class="weather-icon"
-              />
-            </picture>
-            <p class="hourly-temp"><span>2°</span></p>
-          </div>
-          <div class="plus-5">
-            <p id="current-hour-plus-5">19</p>
-            <picture>
-              <img
-                src="./images/background-icons/rain.svg"
-                width="60"
-                alt=""
-                class="weather-icon"
-              />
-            </picture>
-            <p class="hourly-temp"><span>2°</span></p>
+        <div class="hours-forecast description">
+          <p class="title">5 - HOURS FORECAST</p>
+
+          <div class="next-5-hours">
+            <div class="plus-1">
+              <p id="next-hour">15</p>
+              <picture>
+                <img
+                  src="./images/background-icons/fog.svg"
+                  width="60"
+                  class="weather-icon"
+                  alt=""
+                  id="next-hour-icon"
+                />
+              </picture>
+              <p class="hourly-temp"><span id="next-hour-temp">2°</span></p>
+            </div>
+
+            <div class="plus-2">
+              <p id="next-2-hours">16</p>
+              <picture>
+                <img
+                  src="./images/background-icons/windy.svg"
+                  width="60"
+                  alt=""
+                  class="weather-icon"
+                  id="next-2-hours-icon"
+                />
+              </picture>
+              <p class="hourly-temp"><span id="next-2-hours-temp">2°</span></p>
+            </div>
+
+            <div class="plus-3">
+              <p id="next-3-hours">17</p>
+              <picture>
+                <img
+                  src="./images/background-icons/sun.svg"
+                  width="60"
+                  alt=""
+                  class="weather-icon"
+                  id="next-3-hours-icon"
+                />
+              </picture>
+              <p class="hourly-temp"><span id="next-3-hours-temp">2°</span></p>
+            </div>
+
+            <div class="plus-4">
+              <p id="next-4-hours">18</p>
+              <picture>
+                <img
+                  src="./images/background-icons/snow.svg"
+                  width="60"
+                  alt=""
+                  class="weather-icon"
+                  id="next-4-hours-icon"
+                />
+              </picture>
+              <p class="hourly-temp"><span id="next-4-hours-temp">2°</span></p>
+            </div>
+            <div class="plus-5">
+              <p id="next-5-hours">19</p>
+              <picture>
+                <img
+                  src="./images/background-icons/rain.svg"
+                  width="60"
+                  alt=""
+                  class="weather-icon"
+                  id="next-5-hours-icon"
+                />
+              </picture>
+              <p class="hourly-temp"><span id="next-5-hours-temp">2°</span></p>
+            </div>
           </div>
         </div>
 
@@ -104,88 +124,95 @@
 
         <div class="next-7-days">
           <div class="next-day next-day-plus-1">
-            <p>Tue</p>
+            <p id="next-day">Tue</p>
             <picture
               ><img
                 src="./images/background-icons/fog.svg"
                 width="60"
                 class="weather-icon"
                 alt=""
+                id="next-day-icon"
             /></picture>
-            <p class="min-temp">2</p>
-            <p class="max-temp">7</p>
+            <p class="min-temp" id="next-day-min-temp">2</p>
+            <p class="max-temp" id="next-day-max-temp">7</p>
           </div>
           <div class="next-day next-day-plus-2">
-            <p>Wed</p>
+            <p id="next-2-days">Wed</p>
             <picture
               ><img
                 src="./images/background-icons/fog.svg"
                 width="60"
                 class="weather-icon"
                 alt=""
+                id="next-2-days-icon"
             /></picture>
-            <p class="min-temp">3</p>
-            <p class="max-temp">8</p>
+            <p class="min-temp" id="next-2-days-min-temp">3</p>
+            <p class="max-temp" id="next-2-days-max-temp">8</p>
           </div>
           <div class="next-day next-day-plus-3">
-            <p>Thu</p>
+            <p id="next-3-days">Thu</p>
             <picture
               ><img
                 src="./images/background-icons/fog.svg"
                 width="60"
                 class="weather-icon"
                 alt=""
+                id="next-3-days-icon"
             /></picture>
-            <p class="min-temp">5</p>
-            <p class="max-temp">6</p>
+            <p class="min-temp" id="next-3-days-min-temp">5</p>
+            <p class="max-temp" id="next-3-days-max-temp">6</p>
           </div>
           <div class="next-day next-day-plus-4">
-            <p>Fri</p>
+            <p id="next-4-days">Fri</p>
             <picture
               ><img
                 src="./images/background-icons/fog.svg"
                 width="60"
                 class="weather-icon"
                 alt=""
+                id="next-4-days-icon"
             /></picture>
-            <p class="min-temp">2</p>
-            <p class="max-temp">8</p>
+            <p class="min-temp" id="next-4-days-min-temp">2</p>
+            <p class="max-temp" id="next-4-days-max-temp">8</p>
           </div>
           <div class="next-day next-day-plus-5">
-            <p>Sat</p>
+            <p id="next-5-days">Sat</p>
             <picture
               ><img
                 src="./images/background-icons/fog.svg"
                 width="60"
                 class="weather-icon"
                 alt=""
+                id="next-5-days-icon"
             /></picture>
-            <p class="min-temp">2</p>
-            <p class="max-temp">7</p>
+            <p class="min-temp" id="next-5-days-min-temp">2</p>
+            <p class="max-temp" id="next-5-days-max-temp">7</p>
           </div>
           <div class="next-day next-day-plus-6">
-            <p>Sun</p>
+            <p id="next-6-days">Sun</p>
             <picture
               ><img
                 src="./images/background-icons/fog.svg"
                 width="60"
                 class="weather-icon"
                 alt=""
+                id="next-6-days-icon"
             /></picture>
-            <p class="min-temp">1</p>
-            <p class="max-temp">5</p>
+            <p class="min-temp" id="next-6-days-min-temp">1</p>
+            <p class="max-temp" id="next-6-days-max-temp">5</p>
           </div>
           <div class="next-day next-day-plus-7">
-            <p>Mon</p>
+            <p id="next-7-days">Mon</p>
             <picture
               ><img
                 src="./images/background-icons/fog.svg"
                 width="60"
                 class="weather-icon"
                 alt=""
+                id="next-7-days-icon"
             /></picture>
-            <p class="min-temp">2</p>
-            <p class="max-temp">8</p>
+            <p class="min-temp" id="next-7-days-min-temp">2</p>
+            <p class="max-temp" id="next-7-days-max-temp">8</p>
           </div>
         </div>
 
@@ -203,9 +230,9 @@
               />
             </form>
             <div class="sun-time">
-              <p>Sunrise<span class="start"></span></p>
+              <p>Sunrise: <span id="sunrise"></span></p>
               <p><span class="curret-status"></span></p>
-              <p>Sunset<span class="end"></span></p>
+              <p>Sunset: <span id="sunset"></span></p>
             </div>
           </div>
         </div>
@@ -224,9 +251,9 @@
               />
             </form>
             <div class="moon-time">
-              <p>Moonrise<span class="start"></span></p>
+              <p>New Moon: <span id="moonrise"></span></p>
               <p><span class="curret-status"></span></p>
-              <p>Moonset<span class="end"></span></p>
+              <p>Complete Moon: <span id="moonset">1</span></p>
             </div>
           </div>
         </div>
@@ -235,7 +262,7 @@
 
     <div class="sidebar">
       <div class="fav-city city-1">
-        <h3>Toronto</h3>
+        <h3 id="">Toronto</h3>
         <p>16°</p>
         <picture>
           <img

@@ -25,11 +25,19 @@ body {
   padding-top: 25px;
   display: flex;
   justify-content: center;
+  gap: 50px;
   input {
     text-align: center;
     background-image: url(./images/background-images/cloudy-w1024-h1535.webp);
     padding: 10px;
     background-position: left;
+  }
+  #bring-data {
+    font-size: 1.2rem;
+    padding: 0.3em 0.8em;
+    background-image: url(./images/background-images/cloudy-w1024-h1535.webp);
+        background-position: left;
+
   }
 }
 
@@ -44,6 +52,8 @@ body {
     h1 {
       font-size: 2.5rem;
       font-weight: 500;
+      text-transform: capitalize;
+
     }
     p {
       font-size: 1.5rem;
@@ -84,10 +94,11 @@ body {
   picture {
     padding: 0.8rem;
   }
-  .hourly-temp {
-  }
-
 }
+
+  .title {
+    margin-bottom: 20px;
+  }
 
 .container .next-5-hours div {
   display: flex;
@@ -156,6 +167,7 @@ body {
   appearance: none;
   height: 25px;
   border-radius: 10px;
+  margin-bottom: 20px;
  }
 
   .moon-info input::-webkit-slider-thumb ,
