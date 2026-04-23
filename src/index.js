@@ -23,11 +23,9 @@ elements.bringDataBtn.addEventListener("click", (e) => {
   if (elements.userInp.value.trim() !== "") {
     fetchData(weatherApiUrl);
   }
-
-  showStorageCities();
-  // setTimeout(() => {
-  //   showStorageCities();
-  // }, 500);
+  setTimeout(() => {
+    showStorageCities();
+  }, 1000);
 });
 
 elements.typeOfData.addEventListener("click", () => {
@@ -294,24 +292,64 @@ function convertTimeToSeconds(time) {
 async function showStorageCities() {
   const cities = JSON.parse(localStorage.getItem("cities")) || [];
 
-  for (let i = 0; i < 2; i++) {
-    const cityWeatherApiUrl = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${cities[i]}?key=XRD432JQPANMLZ9QPMA6VEKXX`;
+  const cityWeatherApiUrl0 = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${cities[0]}?key=GJ387VQWRSSKQB5FPFT2PQWZJ`;
+  const cityWeatherApiUrl1 = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${cities[1]}?key=XRD432JQPANMLZ9QPMA6VEKXX`;
+  const cityWeatherApiUrl2 = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${cities[2]}?key=XRD432JQPANMLZ9QPMA6VEKXX`;
+  const cityWeatherApiUrl3 = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${cities[3]}?key=GJ387VQWRSSKQB5FPFT2PQWZJ`;
 
-    fetchCardData(cityWeatherApiUrl, i);
-  }
+  await new Promise((resolve) => {
+    setTimeout(resolve, 1000);
+  });
+
+  // await delay(1000);
+  // await fetchCardData(cityWeatherApiUrl0, 0);
+  // console.log(1);
+
+  // await delay(1000);
+  // await fetchCardData(cityWeatherApiUrl1, 1);
+  // console.log(2);
+
+  // await delay(1000);
+  // await fetchCardData(cityWeatherApiUrl2, 2);
+  // console.log(3);
+
+  // await delay(1000);
+  // await fetchCardData(cityWeatherApiUrl3, 3);
+  // console.log(4);
+
+  await fetchCardData(cityWeatherApiUrl0, 0)
+    .then(async () => {
+      await delay(1000);
+      await fetchCardData(cityWeatherApiUrl1, 1);
+    })
+    .then(async () => {
+      await delay(1000);
+      await fetchCardData(cityWeatherApiUrl2, 2);
+    })
+    .then(async () => {
+      await delay(1000);
+      await fetchCardData(cityWeatherApiUrl3, 3);
+    })
+    .catch((e) => {
+      console.log(e);
+    });
 }
 
 function fetchCardData(weatherApiUrl, index) {
-  doRequest(weatherApiUrl)
-    .then(({ data, dataCopy }) => {
-      elements[`City${index}Container`].style.backgroundImage =
-        `url(${getWeatherBackgroundSrc(data.currentConditions.icon)})`;
+  return new Promise((resolve, reject) => {
+    doRequest(weatherApiUrl)
+      .then(({ data, dataCopy }) => {
+        elements[`City${index}Container`].style.backgroundImage =
+          `url(${getWeatherBackgroundSrc(data.currentConditions.icon)})`;
 
-      displayCardsWeatherData(convertDataToCelsius(dataCopy), index);
-    })
-    .catch((e) => {
-      console.log(detectErrorType(e));
-    });
+        displayCardsWeatherData(convertDataToCelsius(dataCopy), index);
+        resolve(data);
+      })
+      .catch((e) => {
+        console.log(detectErrorType(e));
+        reject(e);
+      });
+  });
 }
 
 function displayCardsWeatherData(data, index) {
@@ -322,7 +360,6 @@ function displayCardsWeatherData(data, index) {
   elements[`city${index}Icon`].textContent = getWeatherIcon(
     data.currentConditions.icon,
   );
-  console.log(data.address);
 }
 
 function showErrorModal(msg) {
@@ -340,3 +377,7 @@ elements.errorModal.addEventListener("click", (e) => {
     elements.errorModal.classList.add("hidden");
   }
 });
+
+function delay(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
