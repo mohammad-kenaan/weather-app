@@ -28,19 +28,18 @@
         </form>
 
         <div class="general-info">
-          <h1><span id="city">Bradford</span></h1>
-          <p><span id="temp-degree">1°</span></p>
-          <p>Feels Like: <span id="feeling">5°</span></p>
+          <h1><span id="city"></span></h1>
+          <p><span id="temp-degree"></span></p>
+          <p>Feels Like: <span id="feeling"></span></p>
           <div class="max-min-temp">
-            <p>H: <span id="max-temp">3°</span></p>
-            <p>L: <span id="min-temp">0°</span></p>
+            <p>H: <span id="max-temp"></span></p>
+            <p>L: <span id="min-temp"></span></p>
           </div>
+          <button id="convert-data">Show in Fahrenheit</button>
         </div>
 
         <div class="description">
-          <p id="weather-description">
-            This is a description test onle for css
-          </p>
+          <p id="weather-description"></p>
         </div>
 
         <div class="hours-forecast description">
@@ -245,15 +244,18 @@
                 type="range"
                 min="0"
                 max="100"
-                value="5"
+                value="0.5"
                 class="sun-range"
+                id="moon-range"
                 disabled
               />
             </form>
             <div class="moon-time">
-              <p>New Moon: <span id="moonrise"></span></p>
-              <p><span class="curret-status"></span></p>
-              <p>Complete Moon: <span id="moonset">1</span></p>
+              <p class="moonrise">New Moon: <span id="moonrise"></span></p>
+              <p class="full-moon">
+                Full Moon: 50<span id="full-moon"> </span>
+              </p>
+              <p class="moonset">New Moon: <span id="moonset">100</span></p>
             </div>
           </div>
         </div>
@@ -261,53 +263,64 @@
     </div>
 
     <div class="sidebar">
-      <div class="fav-city city-1">
-        <h3 id="">Toronto</h3>
-        <p>16°</p>
+      <div class="fav-city" id="city-1-container">
+        <h3 id="card-city-1">Toronto</h3>
+        <p id="city-1-temp">16°</p>
         <picture>
           <img
             src="./images/background-icons/rain.svg"
             width="60"
             class="weather-icon"
             alt=""
+            id="city-1-icon"
           />
         </picture>
       </div>
-      <div class="fav-city city-2">
-        <h3>Edminton</h3>
-        <p>16°</p>
+      <div class="fav-city" id="city-2-container">
+        <h3 id="card-city-2">Edminton</h3>
+        <p id="city-2-temp">16°</p>
         <picture>
           <img
             src="./images/background-icons/sun.svg"
             width="60"
             class="weather-icon"
             alt=""
+            id="city-2-icon"
           />
         </picture>
       </div>
-      <div class="fav-city city-3">
-        <h3>Alberta</h3>
-        <p>16°</p>
+      <div class="fav-city" id="city-3-container">
+        <h3 id="card-city-3">Alberta</h3>
+        <p id="city-3-temp">16°</p>
         <picture>
           <img
             src="./images/background-icons/sun.svg"
             width="60"
             class="weather-icon"
             alt=""
+            id="city-3-icon"
           />
         </picture>
       </div>
-      <div class="fav-city city-4">
-        <h3>Damascus</h3>
-        <p>32°</p>
+      <div class="fav-city" id="city-4-container">
+        <h3 id="card-city-4">Damascus</h3>
+        <p id="city-4-temp">32°</p>
         <picture>
           <img
             src="./images/background-icons/sun.svg"
             width="60"
             class="weather-icon"
             alt=""
+            id="city-4-icon"
           />
         </picture>
+      </div>
+    </div>
+
+    <div id="error-modal" class="modal hidden">
+      <div class="modal-content">
+        <p id="modal-message"></p>
+        <button id="close-modal">OK</button>
       </div>
     </div>
   </body>

@@ -34,6 +34,7 @@ Borba image: by **TheUjulala** on [pixabay][13]
 Borba image: by **TheUjulala** on [pixabay][14]
 Borba image: by **Clker-Free-Vector-Images** on [pixabay][15]
 Borba image: by **OpenClipart** on [pixabay][16]
+Borba image: by **John Koliogiannis** on [unsplash][17]
 
 [1]: https://unsplash.com/photos/white-clouds-and-blue-sky-Y2VbSbX49R0
 [2]: https://unsplash.com/photos/water-droplets-on-glass-window-8nxIyhp1c74
@@ -51,3 +52,4 @@ Borba image: by **OpenClipart** on [pixabay][16]
 [14]: https://pixabay.com/vectors/snow-cloud-snowflakes-cloudy-1265208/
 [15]: https://pixabay.com/vectors/tornado-funnel-storm-weather-308896/
 [16]: https://freesvg.org/graphics-of-think-line-art-windy-cloud
+[17]: https://unsplash.com/photos/sea-waves-under-clear-blue-sky-SkfZ2w01Gkw
