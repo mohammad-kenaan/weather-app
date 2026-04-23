@@ -11,9 +11,6 @@ const defaultWeatherApiUrl =
   "services/timeline/toronto?key=XRD432JQPANMLZ9QPMA6VEKXX";
 
 fetchData(defaultWeatherApiUrl);
-// setTimeout(() => {
-//   showStorageCities();
-// }, 2500);
 
 elements.bringDataBtn.addEventListener("click", (e) => {
   e.preventDefault();
