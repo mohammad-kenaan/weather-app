@@ -105,7 +105,10 @@ const closeModal = document.querySelector("#close-modal");
 const modalMessage = document.querySelector("#modal-message");
 const errorModal = document.querySelector("#error-modal");
 
+let apiDataStorge = {};
+
 export {
+  apiDataStorge,
   errorModal,
   modalMessage,
   closeModal,
@@ -184,3 +187,6 @@ export {
   moonphase,
   moonRange,
 };
+
+// key 1 = XRD432JQPANMLZ9QPMA6VEKXX
+// key 2 = 58NT56MRPTDBUWJVM23B7HDST

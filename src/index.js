@@ -3,52 +3,66 @@ import "./style.css";
 import * as elements from "./constants.mjs";
 import * as myFiles from "./myFiles.mjs";
 
+let weatherInF = {};
+let weatherInC = {};
+
 const defaultWeatherApiUrl =
   "https://weather.visualcrossing.com/VisualCrossingWebServices/rest/" +
-  "services/timeline/toronto?key=58NT56MRPTDBUWJVM23B7HDST";
+  "services/timeline/toronto?key=XRD432JQPANMLZ9QPMA6VEKXX";
 
 fetchData(defaultWeatherApiUrl);
-setTimeout(() => {
-  showStorageCities();
-}, 500);
+// setTimeout(() => {
+//   showStorageCities();
+// }, 2500);
+
 elements.bringDataBtn.addEventListener("click", (e) => {
   e.preventDefault();
 
-  const weatherApiUrl = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${elements.userInp.value.trim().toLowerCase()}?key=58NT56MRPTDBUWJVM23B7HDST`;
+  const weatherApiUrl = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${elements.userInp.value.trim().toLowerCase()}?key=XRD432JQPANMLZ9QPMA6VEKXX`;
 
-  let myCities = JSON.parse(localStorage.getItem("cities")) || [];
-
-  const newCity = elements.userInp.value.trim().toLowerCase();
-  myCities = myCities.filter((city) => city !== newCity);
-  myCities.push(newCity);
-  if (myCities.length > 4) {
-    myCities.shift();
+  if (elements.userInp.value.trim() !== "") {
+    fetchData(weatherApiUrl);
   }
-  localStorage.setItem("cities", JSON.stringify(myCities));
 
-  fetchData(weatherApiUrl);
-  setTimeout(() => {
-    showStorageCities();
-  }, 500);
+  showStorageCities();
+  // setTimeout(() => {
+  //   showStorageCities();
+  // }, 500);
+});
+
+elements.typeOfData.addEventListener("click", () => {
+  if (elements.typeOfData.textContent === "Show in Fahrenheit") {
+    displayWeatherData(weatherInF);
+    elements.typeOfData.textContent = "Show in Celsius";
+  } else {
+    displayWeatherData(weatherInC);
+    elements.typeOfData.textContent = "Show in Fahrenheit";
+  }
 });
 
 function fetchData(weatherApiUrl) {
   doRequest(weatherApiUrl)
     .then(({ data, dataCopy }) => {
+      weatherInF = structuredClone(data);
+      weatherInC = convertDataToCelsius(structuredClone(dataCopy));
+
       elements.container.style.backgroundImage = `url(${getWeatherBackgroundSrc(data.currentConditions.icon)})`;
-
       displayWeatherData(convertDataToCelsius(dataCopy));
-
-      elements.typeOfData.addEventListener("click", () => {
-        if (elements.typeOfData.textContent === "Show in Celsius") {
-          elements.typeOfData.textContent = "Show in Fahrenheit";
-          displayWeatherData(dataCopy);
-        } else {
-          elements.typeOfData.textContent = "Show in Celsius";
-          displayWeatherData(data);
-        }
-      });
-
+    })
+    .then(() => {
+      let myCities = JSON.parse(localStorage.getItem("cities")) || [];
+      const newCity =
+        elements.userInp.value.trim().toLowerCase() || "zabadanie";
+      myCities = myCities.filter(
+        (city) => city.toLowerCase() !== newCity.toLowerCase(),
+      );
+      myCities.push(newCity);
+      if (myCities.length > 4) {
+        myCities.shift();
+      }
+      localStorage.setItem("cities", JSON.stringify(myCities));
+      myCities = JSON.parse(localStorage.getItem("cities")) || [];
+      console.log(myCities);
       elements.userInp.value = "";
     })
     .catch((e) => {
@@ -77,6 +91,7 @@ async function doRequest(weatherApiUrl) {
     let res2 = res.clone();
     const data = await res.json();
     const dataCopy = await res2.json();
+
     return { data, dataCopy };
   }
 }
@@ -136,6 +151,7 @@ function getDayShortName(newDate) {
 
 function displayWeatherData(data) {
   // let currentHourTime2 = new Date().getHours();
+  console.log(data);
   let timeParts = data.currentConditions.datetime.split(":");
   let currentHourTime = Number(timeParts[0]);
 
@@ -235,7 +251,10 @@ function displayWeatherData(data) {
 }
 
 function convertDataToCelsius(dataCopyArg) {
-  let currentHourTime = new Date().getHours();
+  // let currentHourTime = new Date().getHours();
+  let timeParts = dataCopyArg.currentConditions.datetime.split(":");
+  let currentHourTime = Number(timeParts[0]);
+
   dataCopyArg.currentConditions.temp = toCelsius(
     dataCopyArg.currentConditions.temp,
   );
@@ -275,8 +294,8 @@ function convertTimeToSeconds(time) {
 async function showStorageCities() {
   const cities = JSON.parse(localStorage.getItem("cities")) || [];
 
-  for (let i = 0; i < 4; i++) {
-    const cityWeatherApiUrl = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${cities[i]}?key=58NT56MRPTDBUWJVM23B7HDST`;
+  for (let i = 0; i < 2; i++) {
+    const cityWeatherApiUrl = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${cities[i]}?key=XRD432JQPANMLZ9QPMA6VEKXX`;
 
     fetchCardData(cityWeatherApiUrl, i);
   }
@@ -303,6 +322,7 @@ function displayCardsWeatherData(data, index) {
   elements[`city${index}Icon`].textContent = getWeatherIcon(
     data.currentConditions.icon,
   );
+  console.log(data.address);
 }
 
 function showErrorModal(msg) {
@@ -313,4 +333,10 @@ function showErrorModal(msg) {
 elements.closeModal.addEventListener("click", () => {
   elements.errorModal.classList.add("hidden");
   elements.userInp.value = "";
+});
+
+elements.errorModal.addEventListener("click", (e) => {
+  if (e.target === elements.errorModal) {
+    elements.errorModal.classList.add("hidden");
+  }
 });
