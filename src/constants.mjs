@@ -105,10 +105,10 @@ const closeModal = document.querySelector("#close-modal");
 const modalMessage = document.querySelector("#modal-message");
 const errorModal = document.querySelector("#error-modal");
 
-let apiDataStorge = {};
+const loading = document.querySelector("#loading");
 
 export {
-  apiDataStorge,
+  loading,
   errorModal,
   modalMessage,
   closeModal,

@@ -59,8 +59,6 @@ function fetchData(weatherApiUrl) {
         myCities.shift();
       }
       localStorage.setItem("cities", JSON.stringify(myCities));
-      myCities = JSON.parse(localStorage.getItem("cities")) || [];
-      console.log(myCities);
       elements.userInp.value = "";
     })
     .catch((e) => {
@@ -80,12 +78,14 @@ async function doRequest(weatherApiUrl) {
   };
 
   const res = await fetch(weatherApiUrl, reqHeaders);
-
+  elements.loading.classList.remove("hidden");
   if (!res.ok) {
+    elements.loading.classList.add("hidden");
     const error = new Error(res.status);
     error.status = res.status;
     throw error;
   } else {
+    elements.loading.classList.add("hidden");
     let res2 = res.clone();
     const data = await res.json();
     const dataCopy = await res2.json();
@@ -130,6 +130,7 @@ function getWeatherIcon(icon) {
 function getWeatherBackgroundSrc(state) {
   const backgroundSrc = {
     "clear-day": myFiles.sunBackground,
+    "clear-night": myFiles.nightBackground,
     "partly-cloudy-day": myFiles.cloudyBackground,
     "partly-cloudy-night": myFiles.nightBackground,
     cloudy: myFiles.cloudyBackground,
@@ -149,7 +150,6 @@ function getDayShortName(newDate) {
 
 function displayWeatherData(data) {
   // let currentHourTime2 = new Date().getHours();
-  console.log(data);
   let timeParts = data.currentConditions.datetime.split(":");
   let currentHourTime = Number(timeParts[0]);
 
@@ -297,9 +297,7 @@ async function showStorageCities() {
   const cityWeatherApiUrl2 = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${cities[2]}?key=XRD432JQPANMLZ9QPMA6VEKXX`;
   const cityWeatherApiUrl3 = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${cities[3]}?key=GJ387VQWRSSKQB5FPFT2PQWZJ`;
 
-  await new Promise((resolve) => {
-    setTimeout(resolve, 1000);
-  });
+  await delay(1000);
 
   // await delay(1000);
   // await fetchCardData(cityWeatherApiUrl0, 0);
